@@ -1,0 +1,27 @@
+# --- Run Control ---
+problem_name         = Problem_Name
+problem_description  = Problem_Description
+num_histories        = 100000                   # Total number of neutron histories (N)
+rng_seed             = 42                       # Optional seed for rand() generator
+
+# --- Geometry ---
+L_slab      = 10.0            # Total slab length [cm]
+interface   = 5.0             # Location of interface [cm]
+region_mat  = 1    2          # Material ID of each region
+cells       = 25   25         # Number of tally cells in each region
+
+
+
+region_Q    = 1.0  0.0        # Isotropic source in each region [n/cm^3·s]
+
+# --- Boundary Conditions ---
+bc_left = vacuum # Left outer boundary (x = x_min)
+bc_right = vacuum # Right outer boundary (x = x_max)
+
+# --- Materials (one entry per material ID: 1, 2, ...) ---
+Sigma_t       = 1.0  1.0        # Total cross section [1/cm]
+Sigma_s       = 0.8  0.8        # Scattering cross section [1/cm]
+
+# --- Tallies ---
+tally_flux    = true            # Enable cell-averaged scalar flux tally
+tally_surf_x  = 0.0  5.0  10.0  # x-locations for surface current tallies [cm]

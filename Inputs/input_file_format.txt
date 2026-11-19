@@ -1,0 +1,23 @@
+# RUN DETAILS
+problem_name         = Problem Name
+problem_description  = Problem Description
+num_histories        = 100000                   # Total number of neutron histories (N)
+rng_seed             = 42                       # Optional seed for rand() generator
+
+# GEOMETRY
+L_slab      = 10.0            # Total slab length [cm]
+interface   = 5.0             # Location of interface [cm]; Leave blank for 1 region
+cells       = 25   25         # Number of cells in each region (tally bins)
+
+# MATERIALS (leave second entry black for 1 material)
+ID_region   = 1    2          # Material ID of each region
+Sigma_a     = 0.2  0.2        # Absorption cross section [1/cm]
+Sigma_s     = 0.8  0.8        # Scattering cross section [1/cm]
+Q_region    = 1.0  0.0        # Isotropic source in each region [n/cm^3·s]
+
+# BOUNDARY CONDITIONS (vacuum or reflective)
+bc_left   = vacuum            # Left outer boundary 
+bc_right  = vacuum            # Right outer boundary
+
+# TALLIES
+tally_flux = true             # Enable scalar flux tally
