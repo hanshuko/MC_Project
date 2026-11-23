@@ -1,0 +1,117 @@
+function outputData = mc_solver(inputData)
+
+% Unpack inputData struct
+N = inputData.num_histories;
+region_Qs = inputData.Q_region;
+region_edges = [0 inputData.xset];
+region_lengths = diff(region_edges);
+
+cell_dx = inputData.cell_dx;
+cell_x = inputData.region_xvals;
+Sigma_a = inputData.cell_Sigma_a;
+Sigma_s = inputData.cell_Sigma_s;
+Sigma_t = inputData.cell_Sigma_t;
+cell_Q = inputData.cell_Q;
+
+bc_left = inputData.bc_left;
+bc_right = inputData.bc_right;
+
+tally_flux = inputData.tally_flux;
+
+% Propability of birth in each region
+P_region_birth_denom = region_lengths * region_Qs';
+P_region_birth = (region_lengths .* region_Qs) ./ P_region_birth_denom;
+P_region_birth_cum = cumsum(P_region_birth); % cumulative values
+
+% Probability of absorption or scattering in each region
+P_absorb = Sigma_a ./ Sigma_t;
+P_scatter = Sigma_s ./ Sigma_t;
+
+% Initialize tallies
+current_tally = zeros(1, length(Sigma_t)+1);
+flux_tally = zeros(1, length(Sigma_t));
+flux_tally_sq = zeros(1, length(Sigma_t));
+
+for ii = 1:N
+
+    % Initialize scores
+    current_score = zeros(1, length(Sigma_t)+1);
+    flux_score = zeros(1, length(Sigma_t));
+
+    % Sample neutron position (x)
+    % Determine region of birth
+    region_now = find(rand() <= P_region_birth_cum, 1, 'first');
+    % Dertermine x location in region
+    x_now = rand() * region_lengths(region_now) + sum(region_lengths(1:region_now-1));
+    % Determine cell location
+    cell_now = find(x_now < cell_x, 1) - 1;
+    % Sample neutron direction (mu)
+    mu_now = 2 * rand() - 1;
+
+    neutron_alive = 1;
+
+    while neutron_alive == 1
+
+        % Distance to closest boundary
+        if mu_now < 0
+            dist2_bound = x_now - cell_x(cell_now);
+            bound_x = cell_x(cell_now);
+            bound_ind = cell_now;
+        else
+            dist2_bound = cell_x(cell_now+1) - x_now;
+            bound_x = cell_x(cell_now+1);
+            bound_ind = cell_now + 1;
+        end
+    
+        % Sample distance to collision
+        s_now = -log(rand()) / Sigma_t(cell_now);
+        s_now_xdir = s_now * abs(mu_now);
+
+        % Check new position
+        if s_now_xdir > dist2_bound % neutron has reached cell boundary
+            % Score neutron crossings
+            current_score(1,bound_ind) = current_score(1,bound_ind) + sign(mu_now);
+            if bound_x == 0 || bound_x == region_edges(end) % neutron is at L or R bc
+                neutron_alive = 0; % neutron leaked out of system, end history
+                continue
+            else % neutron proceeds to next cell
+                x_now = bound_x;
+                cell_now = cell_now + sign(mu_now);
+                continue
+            end
+        
+        else % neutron remains in same cell with collision - sample scattering or absorption
+            % Score track length
+            flux_score(cell_now) = flux_score(cell_now) + (1/Sigma_t(cell_now));
+            x_now = x_now + s_now_xdir * sign(mu_now); % new location
+            if rand() < P_scatter(cell_now)
+                mu_now = 2 * rand() - 1; % neurton scatters with new angle
+                continue
+            else 
+                neutron_alive = 0; % neutron absorption, end history
+                continue
+            end
+        end
+          
+    end
+
+    % End of a neutron history due to leakage or absorption
+    current_tally = current_tally + current_score;
+    flux_tally = flux_tally + flux_score;
+
+    flux_tally_sq = flux_tally_sq + flux_score.^2;
+end
+
+% Current and flux calculations [n / (cm^2 * s)]
+net_current = P_region_birth_denom * current_tally / N; 
+flux = P_region_birth_denom * flux_tally ./ N ./ cell_dx;
+
+% Relative error R and standard deviation of the mean
+rel_err_flux = sqrt(flux_tally_sq ./ (flux_tally.^2) - 1/N);
+std_flux = flux .* rel_err_flux;
+
+outputData.cell_x_centers = 0.5 * (cell_x(1:end-1) + cell_x(2:end));
+outputData.net_current = net_current;
+outputData.flux = flux;
+outputData.std_flux = std_flux;
+outputData.rel_err_flux = rel_err_flux;

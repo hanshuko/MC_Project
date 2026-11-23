@@ -5,8 +5,8 @@ clc
 % Starts an execution timer 
 start_time = tic;
 
-read_inputs
-mc_solver
+inputData = read_inputs('input_file_format.txt');
+outputData = mc_solver(inputData);
 
 % opens output text file for writing
 fid = fopen('Outputs/output.txt', 'w');

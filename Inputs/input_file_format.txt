@@ -1,23 +1,24 @@
 # RUN DETAILS
-problem_name         = Problem Name
+problem_name         = Test Problem
 problem_description  = Problem Description
-num_histories        = 100000                   # Total number of neutron histories (N)
-rng_seed             = 42                       # Optional seed for rand() generator
+num_histories        = 10                     # Total number of neutron histories (N)
+rng_seed             = 42                     # Optional seed for rand() generator (leave blank if not desired)
 
 # GEOMETRY
 L_slab      = 10.0            # Total slab length [cm]
-interface   = 5.0             # Location of interface [cm]; Leave blank for 1 region
+interface   = 5.0             # Location of interface [cm]; Leave blank for 1 material region
+
+# MATERIALS (leave second entry blank for 1 material)
 cells       = 25   25         # Number of cells in each region (tally bins)
+Sigma_a     = 0.2  0.3        # Absorption cross section [1/cm]
+Sigma_s     = 0.8  0.7        # Scattering cross section [1/cm]
+Q_region    = 0.7  0.3        # Isotropic source in each region [n/cm^3·s]
 
-# MATERIALS (leave second entry black for 1 material)
-ID_region   = 1    2          # Material ID of each region
-Sigma_a     = 0.2  0.2        # Absorption cross section [1/cm]
-Sigma_s     = 0.8  0.8        # Scattering cross section [1/cm]
-Q_region    = 1.0  0.0        # Isotropic source in each region [n/cm^3·s]
+# BOUNDARY CONDITIONS (vacuum (v) or reflective (r))
+bc_left   = v                # Left outer boundary 
+bc_right  = v                # Right outer boundary
 
-# BOUNDARY CONDITIONS (vacuum or reflective)
-bc_left   = vacuum            # Left outer boundary 
-bc_right  = vacuum            # Right outer boundary
-
-# TALLIES
+# TALLIES (true or false)
 tally_flux = true             # Enable scalar flux tally
+
+
