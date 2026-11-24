@@ -21,6 +21,7 @@ tally_flux = inputData.tally_flux;
 % Set seed if inputData.rng_seed is provided
 if ~isempty(inputData.rng_seed)
     rng(inputData.rng_seed);
+    outputData.rng_seed = inputData.rng_seed;
 end
 
 % Propability of birth in each region
@@ -34,6 +35,7 @@ P_scatter = Sigma_s ./ Sigma_t;
 
 % Initialize tallies
 current_tally = zeros(1, length(Sigma_t)+1);
+current_tally_sq = zeros(1, length(Sigma_t)+1);
 flux_tally = zeros(1, length(Sigma_t));
 flux_tally_sq = zeros(1, length(Sigma_t));
 
@@ -101,22 +103,38 @@ for ii = 1:N
     end
 
     % End of a neutron history due to leakage or absorption
-    current_tally = current_tally + current_score;
-    flux_tally = flux_tally + flux_score;
-
-    flux_tally_sq = flux_tally_sq + flux_score.^2;
+    current_tally = current_tally + current_score; % sum of scores from each history 
+    current_tally_sq = current_tally_sq + current_score.^2; % sum of scores squared from each history 
+    flux_tally = flux_tally + flux_score; 
+    flux_tally_sq = flux_tally_sq + flux_score.^2; 
 end
 
 % Current and flux calculations [n / (cm^2 * s)]
 net_current = P_region_birth_denom * current_tally / N; 
+% net_current_response = current_tally / N; 
 flux = P_region_birth_denom * flux_tally ./ N ./ cell_dx;
+% flux_response = flux_tally ./ N ./ cell_dx;
 
 % Relative error R and standard deviation of the mean
 rel_err_flux = sqrt(flux_tally_sq ./ (flux_tally.^2) - 1/N);
 std_flux = flux .* rel_err_flux;
 
+rel_err_current = sqrt(current_tally_sq ./ (current_tally.^2) - 1/N);
+std_current = abs(net_current) .* rel_err_current;
+
+outputData.region_edges = region_edges;
 outputData.cell_x_centers = 0.5 * (cell_x(1:end-1) + cell_x(2:end));
+outputData.cell_x_edges = cell_x; 
+
 outputData.net_current = net_current;
 outputData.flux = flux;
+
 outputData.std_flux = std_flux;
 outputData.rel_err_flux = rel_err_flux;
+outputData.std_current = std_current;
+outputData.rel_err_current = rel_err_current;
+
+
+% outputData.net_current_response = net_current_response;
+% outputData.flux_response = flux_response;
+

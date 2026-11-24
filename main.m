@@ -2,21 +2,30 @@ close all
 clear
 clc
 
+input_fileName = 'project_check_1.txt';
+
 % Starts an execution timer 
 start_time = tic;
 
-inputData = read_inputs('input_file_format.txt');
+% Read inputData and verify
+[inputData, setVars] = read_inputs(input_fileName);
+
+% Run MC simulation
 outputData = mc_solver(inputData);
 
-% opens output text file for writing
-fid = fopen('Outputs/output.txt', 'w');
+% Open output text file for writing
+output_fileName = ['Outputs/' inputData.problem_name '.txt']; 
+output_fid = fopen(output_fileName, 'w');
 
-print_version
+% Print version data
+print_version(setVars, output_fid)
+
+% Print output data
+print_outputs(setVars, outputData, output_fid)
 
 % Print run details to output file and command window
 end_time = toc(start_time);
-fprintf(fid, 'Execution time: %f seconds\n', end_time);
-fprintf('Execution time: %f seconds\n', end_time);
+fprintf('\nExecution time: %f seconds\n', end_time);
 
 % Close the output file
-fclose(fid);
+fclose(output_fid);

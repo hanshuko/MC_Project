@@ -1,10 +1,28 @@
-function [] = print_version(inputData)
+function [] = print_version(inputData, output_fid)
 
 %% PRINT_VERSION 
 % takes in inputData, extracts data, and prints version data of currently
 % running code to command window and output file
 
-% Un
+% Unpack data
 problem_name = inputData.problem_name;
 problem_des = inputData.problem_description;
 
+% Print version data to command window
+authorName = 'Hanshu Kotta';
+versionNumber = 'v1.0';
+fprintf('***************************************************************************\n');
+fprintf('Analog 1D (Slab) Monte Carlo Simulation for Monoenergetic Neutron Transport\n');
+fprintf('Author: %s\nVersion: %s\n', authorName, versionNumber);
+fprintf('Problem: %s\nDescription: %s\n', problem_name, problem_des);
+fprintf('Date and time: %s\n', datestr(now, 'yyyy-mm-dd HH:MM:SS'));
+fprintf('***************************************************************************\n');
+
+% Print version data to output file
+fprintf(fid, '***************************************************************************\n');
+fprintf(fid, 'Analog 1D (Slab) Monte Carlo Simulation for Monoenergetic Neutron Transport\n');
+fprintf(fid, 'Author: %s\nCode Version: %s\n', authorName, versionNumber);
+fprintf(fileID, 'MATLAB Version: R2026b\n');
+fprintf(fid, 'Date and time: %s\n', datestr(now, 'yyyy-mm-dd HH:MM:SS'));
+fprintf(fid, 'Problem: %s\nDescription: %s\n', problem_name, problem_des);
+fprintf(fid, '***************************************************************************\n');

@@ -1,4 +1,4 @@
-function inputData = read_inputs(file_name)
+function [inputData, setVars] = read_inputs(file_name)
 
 %% READ_INPUTS 
 % takes in file_name, extracts data, checks for any user input errors, 
@@ -115,7 +115,7 @@ for variableName = requiredVariables
     end
 end
 
-fprintf('Input file validated successfully\n');
+fprintf('Input file validated successfully\n\n');
 
 %% Save Data
 xset = [interface L_slab];
@@ -162,7 +162,17 @@ inputData.Q_region = Q_region;
 inputData.xset = xset;
 inputData.interface = interface;
 
-
-
+% Pack requiredVariables
+setVars.problem_name = problem_name;
+setVars.problem_description = problem_description;
+setVars.num_histories = num_histories;
+setVars.L_slab = L_slab;
+setVars.cells = cells;
+setVars.Q_region = Q_region;
+setVars.Sigma_a = Sigma_a;
+setVars.Sigma_s = Sigma_s;
+setVars.bc_left = bc_left;
+setVars.bc_right = bc_right;
+setVars.tally_flux = tally_flux;
 
 
