@@ -76,17 +76,33 @@ for ii = 1:N
 
         % Check new position
         if s_now_xdir > dist2_bound % neutron has reached cell boundary
-            % Score neutron crossings
-            current_score(1,bound_ind) = current_score(1,bound_ind) + sign(mu_now);
-            if bound_x == 0 || bound_x == region_edges(end) % neutron is at L or R bc
-                neutron_alive = 0; % neutron leaked out of system, end history
-                continue
+            if bound_x == 0 % neutron is at L bc
+                if strcmpi(bc_left,'r') % reflective bc
+                    mu_now = -mu_now; 
+                    x_now = bound_x;
+                    continue
+                else % vacuum bc
+                    current_score(1,bound_ind) = current_score(1,bound_ind) + sign(mu_now); % Score neutron crossings
+                    neutron_alive = 0; % neutron leaked out of system, end history
+                    continue
+                end
+            elseif bound_x == region_edges(end) % neutron is at R bc
+                if strcmpi(bc_right,'r') % reflective bc
+                    mu_now = -mu_now; 
+                    x_now = bound_x;
+                    continue
+                else % vacuum bc
+                    current_score(1,bound_ind) = current_score(1,bound_ind) + sign(mu_now); % Score neutron crossings
+                    neutron_alive = 0; % neutron leaked out of system, end history
+                    continue
+                end
             else % neutron proceeds to next cell
+                current_score(1,bound_ind) = current_score(1,bound_ind) + sign(mu_now); % Score neutron crossings
                 x_now = bound_x;
                 cell_now = cell_now + sign(mu_now);
                 continue
             end
-        
+         
         else % neutron remains in same cell with collision - sample scattering or absorption
             % Score track length
             flux_score(cell_now) = flux_score(cell_now) + (1/Sigma_t(cell_now));
