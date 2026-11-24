@@ -67,6 +67,13 @@ fprintf(output_fid, '\nLEAKAGE:\n');
 fprintf(output_fid, 'Left leakage (J at x=0): %g\n', net_current(1));
 fprintf(output_fid, 'Right leakage (J at x=L): %g\n', net_current(end));
 
+x_target = 5;
+i_left  = find(cell_x_centers < x_target, 1, 'last');
+i_right = find(cell_x_centers > x_target, 1, 'first');
+flux_at_5 = interp1(cell_x_centers([i_left i_right]), flux([i_left i_right]), x_target);
+fprintf('\nFlux at x = %g (interpolated): %g\n', x_target, flux_at_5);
+fprintf(output_fid, '\nFlux at x = %g (interpolated): %g\n', x_target, flux_at_5);
+
 %% Plot
 figure(1)
 hold on; grid on; box on;

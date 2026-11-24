@@ -37,7 +37,11 @@ for ii = 1:numel(lines)
         case 'num_histories'
             num_histories = str2double(val);
         case 'rng_seed'
-            rng_seed = str2double(val);
+            if isempty(val)
+                rng_seed = [];
+            else
+                rng_seed = str2double(val);
+            end
         case 'L_slab'
             L_slab = str2double(val);
         case 'interface'

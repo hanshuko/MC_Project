@@ -2,7 +2,7 @@
 problem_name = project_check_1         # Will be used as name of output file
 problem_description = Test 1 Page 4    # Brief problem description
 num_histories = 1e6                    # Total number of neutron histories (N)
-rng_seed = 42                          # Optional seed for rand() generator (leave blank if not desired)
+rng_seed =                           # Optional seed for rand() generator (leave blank if not desired)
 
 # GEOMETRY
 L_slab = 10.0               # Total slab length [cm]

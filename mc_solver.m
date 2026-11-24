@@ -19,7 +19,7 @@ bc_right = inputData.bc_right;
 tally_flux = inputData.tally_flux;
 
 % Set seed if inputData.rng_seed is provided
-if ~isempty(inputData.rng_seed)
+if isfield(inputData, 'rng_seed') && ~isempty(inputData.rng_seed) && ~isnan(inputData.rng_seed)
     rng(inputData.rng_seed);
     outputData.rng_seed = inputData.rng_seed;
 end
@@ -109,6 +109,7 @@ for ii = 1:N
     flux_tally_sq = flux_tally_sq + flux_score.^2; 
 end
 
+%% Stats calculations
 % Current and flux calculations [n / (cm^2 * s)]
 net_current = P_region_birth_denom * current_tally / N; 
 % net_current_response = current_tally / N; 
@@ -122,6 +123,7 @@ std_flux = flux .* rel_err_flux;
 rel_err_current = sqrt(current_tally_sq ./ (current_tally.^2) - 1/N);
 std_current = abs(net_current) .* rel_err_current;
 
+%% Pack output data
 outputData.region_edges = region_edges;
 outputData.cell_x_centers = 0.5 * (cell_x(1:end-1) + cell_x(2:end));
 outputData.cell_x_edges = cell_x; 
@@ -133,7 +135,6 @@ outputData.std_flux = std_flux;
 outputData.rel_err_flux = rel_err_flux;
 outputData.std_current = std_current;
 outputData.rel_err_current = rel_err_current;
-
 
 % outputData.net_current_response = net_current_response;
 % outputData.flux_response = flux_response;
