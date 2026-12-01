@@ -11,7 +11,7 @@ problem_des = setVars.problem_description;
 % Print version data to command window
 authorName = 'Hanshu Kotta';
 versionNumber = 'v1.0';
-fprintf('ANALOG 1D (SLAB) MONTE CARLO SIMULATION FOR MONOENERGETIC NEUTRON TRANSPORT\n\n');
+fprintf('ANALOG 1D (SLAB) MONTE CARLO SIMULATION FOR MONOENERGETIC NEUTRON TRANSPORT\n');
 fprintf('***************************************************************************\n');
 fprintf('Author: %s\nVersion: %s\n', authorName, versionNumber);
 fprintf('Problem: %s\nDescription: %s\n', problem_name, problem_des);

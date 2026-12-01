@@ -18,7 +18,4 @@ Q_region = 0.0 0.0 1.0        # Isotropic source in each region [n/cm^3·s]
 bc_left = v                 # Left outer boundary 
 bc_right = r                # Right outer boundary
 
-# TALLIES (true or false)
-tally_flux = true            # Enable scalar flux tally
-
 

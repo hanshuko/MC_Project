@@ -62,8 +62,6 @@ for ii = 1:numel(lines)
             bc_left = val;
         case 'bc_right'
             bc_right = val;
-        case 'tally_flux'
-            tally_flux = strcmpi(val, 'true');
         otherwise
             warning('Unrecognized input variable: %s', key);
     end
@@ -112,14 +110,14 @@ end
 
 % Ensure all required inputs were provided
 requiredVariables = {'problem_name','problem_description','num_histories', ...
-    'L_slab','cells','Q_region','Sigma_a','Sigma_s','bc_left','bc_right','tally_flux'};
+    'L_slab','cells','Q_region','Sigma_a','Sigma_s','bc_left','bc_right'};
 for variableName = requiredVariables
     if ~exist(variableName{1}, 'var') % check if variable exixts in workspace
         error('Missing required input variable: %s', variableName{1});
     end
 end
 
-fprintf('Input file validated successfully\n\n');
+fprintf('Input file validated successfully...\n');
 
 %% Save Data
 xset = [interface L_slab];
@@ -144,9 +142,6 @@ end
 cell_dx = diff(region_xvals);
 
 % pack all data into a struct
-inputData.problem_name = problem_name;
-inputData.problem_description = problem_description;
-
 inputData.region_xvals = region_xvals;
 inputData.cell_Sigma_a = cell_Sigma_a;
 inputData.cell_Sigma_s = cell_Sigma_s;
@@ -160,7 +155,6 @@ inputData.num_histories = num_histories;
 inputData.rng_seed = rng_seed;
 inputData.bc_left = bc_left;
 inputData.bc_right = bc_right;
-inputData.tally_flux = tally_flux;
 inputData.cells = cells;
 inputData.Q_region = Q_region;
 inputData.xset = xset;
@@ -177,6 +171,5 @@ setVars.Sigma_a = Sigma_a;
 setVars.Sigma_s = Sigma_s;
 setVars.bc_left = bc_left;
 setVars.bc_right = bc_right;
-setVars.tally_flux = tally_flux;
 
 

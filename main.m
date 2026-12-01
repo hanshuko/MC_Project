@@ -2,7 +2,7 @@ close all
 clear
 clc
 
-input_fileName = 'project_check_12.txt';
+input_fileName = 'input_file_format.txt';
 
 % Starts an execution timer 
 start_time = tic;
@@ -25,7 +25,7 @@ print_outputs(setVars, outputData, output_fid)
 
 % Print run details to output file and command window
 end_time = toc(start_time);
-fprintf('\nExecution time: %f seconds\n', end_time);
+fprintf('Execution time: %f seconds\n', end_time);
 
 % Close the output file
 fclose(output_fid);

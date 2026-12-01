@@ -2,10 +2,10 @@
 problem_name = project_check_11         # Will be used as name of output file
 problem_description = Homogeneous 1D slab Page 24    # Brief problem description
 num_histories = 1e6                    # Total number of neutron histories (N)
-rng_seed = 42                          # Optional seed for rand() generator (leave blank if not desired)
+rng_seed = 42                           # Optional seed for rand() generator (leave blank if not desired)
 
 # GEOMETRY
-L_slab = 10.0               # Total slab length [cm]
+L_slab = 10               # Total slab length [cm]
 interface =              # Location of interface [cm]; Leave blank for 1 material region
 
 # MATERIALS (leave second entry blank for 1 material)
@@ -18,7 +18,5 @@ Q_region = 1.0        # Isotropic source in each region [n/cm^3·s]
 bc_left = v                 # Left outer boundary 
 bc_right = v                # Right outer boundary
 
-# TALLIES (true or false)
-tally_flux = true            # Enable scalar flux tally
 
 

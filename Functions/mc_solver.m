@@ -16,8 +16,6 @@ cell_Q = inputData.cell_Q;
 bc_left = inputData.bc_left;
 bc_right = inputData.bc_right;
 
-tally_flux = inputData.tally_flux;
-
 % Set seed if inputData.rng_seed is provided
 if isfield(inputData, 'rng_seed') && ~isempty(inputData.rng_seed) && ~isnan(inputData.rng_seed)
     rng(inputData.rng_seed);
@@ -33,7 +31,11 @@ P_region_birth_cum = cumsum(P_region_birth); % cumulative values
 P_absorb = Sigma_a ./ Sigma_t;
 P_scatter = Sigma_s ./ Sigma_t;
 
-% Initialize tallies
+% Initialize counts and tallies
+leakage_count = 0;
+absorption_count = 0;
+scatter_count = 0;
+
 current_tally = zeros(1, length(Sigma_t)+1);
 current_tally_sq = zeros(1, length(Sigma_t)+1);
 flux_tally = zeros(1, length(Sigma_t));
@@ -76,40 +78,46 @@ for ii = 1:N
 
         % Check new position
         if s_now_xdir > dist2_bound % neutron has reached cell boundary
-            % Score neutron crossings
-            current_score(1,bound_ind) = current_score(1,bound_ind) + sign(mu_now);
             if bound_x == 0 % neutron is at L bc
-                if bc_left == 'r' % reflective bc
+                if strcmpi(bc_left,'r') % reflective bc
                     mu_now = -mu_now; 
                     x_now = bound_x;
                     continue
                 else % vacuum bc
+                    current_score(1,bound_ind) = current_score(1,bound_ind) + sign(mu_now); % Score neutron crossings
                     neutron_alive = 0; % neutron leaked out of system, end history
+                    leakage_count = leakage_count + 1;
                     continue
                 end
             elseif bound_x == region_edges(end) % neutron is at R bc
-                if bc_right == 'r' % reflective bc
+                if strcmpi(bc_right,'r') % reflective bc
                     mu_now = -mu_now; 
                     x_now = bound_x;
+                    continue
                 else % vacuum bc
+                    current_score(1,bound_ind) = current_score(1,bound_ind) + sign(mu_now); % Score neutron crossings
                     neutron_alive = 0; % neutron leaked out of system, end history
+                    leakage_count = leakage_count + 1;
                     continue
                 end
             else % neutron proceeds to next cell
+                current_score(1,bound_ind) = current_score(1,bound_ind) + sign(mu_now); % Score neutron crossings
                 x_now = bound_x;
                 cell_now = cell_now + sign(mu_now);
                 continue
             end
-        
+         
         else % neutron remains in same cell with collision - sample scattering or absorption
             % Score track length
             flux_score(cell_now) = flux_score(cell_now) + (1/Sigma_t(cell_now));
             x_now = x_now + s_now_xdir * sign(mu_now); % new location
             if rand() < P_scatter(cell_now)
                 mu_now = 2 * rand() - 1; % neurton scatters with new angle
+                scatter_count = scatter_count + 1;
                 continue
             else 
                 neutron_alive = 0; % neutron absorption, end history
+                absorption_count = absorption_count + 1; 
                 continue
             end
         end
@@ -121,6 +129,14 @@ for ii = 1:N
     current_tally_sq = current_tally_sq + current_score.^2; % sum of scores squared from each history 
     flux_tally = flux_tally + flux_score; 
     flux_tally_sq = flux_tally_sq + flux_score.^2; 
+end
+
+%% Check
+N_check = leakage_count + absorption_count;
+if N_check == N
+    fprintf('Monte Carlo simulated successfully...\n\n')
+else
+    warning('History check failed: N = %d, leakage = %d, absorption = %d', N, leakage_count, absorption_count)  
 end
 
 %% Stats calculations
@@ -142,6 +158,10 @@ outputData.region_edges = region_edges;
 outputData.cell_x_centers = 0.5 * (cell_x(1:end-1) + cell_x(2:end));
 outputData.cell_x_edges = cell_x; 
 
+outputData.leakage_count = leakage_count;
+outputData.absorption_count = absorption_count;
+outputData.avg_scatter_count = scatter_count / N;
+
 outputData.net_current = net_current;
 outputData.flux = flux;
 
@@ -149,6 +169,11 @@ outputData.std_flux = std_flux;
 outputData.rel_err_flux = rel_err_flux;
 outputData.std_current = std_current;
 outputData.rel_err_current = rel_err_current;
+
+% Set seed if inputData.rng_seed is provided
+if isfield(inputData, 'rng_seed') && ~isempty(inputData.rng_seed) && ~isnan(inputData.rng_seed)
+    outputData.saved_rng_state = rng;
+end
 
 % outputData.net_current_response = net_current_response;
 % outputData.flux_response = flux_response;
