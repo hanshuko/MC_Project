@@ -33,7 +33,10 @@ Boundary Conditions: The final section specifies the boundary condition at each 
 * Replace input_fileName with the name of the user defined input text file using single quotations
 * Run main.m
 
+# Output Details:
 * Version details will be printed to the command window and a 4 panel figure will be populated
 * Version details and solver outputs will be stored as a text file within the Outputs folder; Figures sub-folder will contain the flux cuve only
+
+The output text file provides a summary of the simulation setup, execution details, and neutron transport results. It begins with general run information, including the problem name and description, code and MATLAB versions, execution time, number of neutron histories, boundary conditions, and random number generator seed. It lists the geometry and material properties for each region, followed by overall simulation results, including neutron leakage, absorption count, average number of scattering events, and the interpolated flux at a specified location. The Flux Results and Net Current Results tables report the calculated flux at each cell center and net current at each cell edge, respectively, along with their corresponding standard deviations and relative errors. Finally, the output includes the random number generator state, which allows the simulation to be continued from where the previous run ended.
 
 
