@@ -5,13 +5,13 @@ num_histories = 1e6                    # Total number of neutron histories (N)
 rng_seed = 42                           # Optional seed for rand() generator (leave blank if not desired)
 
 # GEOMETRY
-L_slab = 10               # Total slab length [cm]
+L_slab = 20               # Total slab length [cm]
 interface =              # Location of interface [cm]; Leave blank for 1 material region
 
 # MATERIALS (leave second entry blank for 1 material)
-cells = 50           # Number of cells in each region 
-Sigma_a = 0.0001        # Absorption cross section [1/cm]
-Sigma_s = 0.9999        # Scattering cross section [1/cm]
+cells = 100           # Number of cells in each region 
+Sigma_a = 0.1        # Absorption cross section [1/cm]
+Sigma_s = 0.9        # Scattering cross section [1/cm]
 Q_region = 1.0        # Isotropic source in each region [n/cm^3·s]
 
 # BOUNDARY CONDITIONS (vacuum (v) or reflective (r))

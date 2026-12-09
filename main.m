@@ -2,7 +2,7 @@ close all
 clear
 clc
 
-input_fileName = 'input_file_format.txt';
+input_fileName = 'random_test_2.txt';
 
 % Starts an execution timer 
 start_time = tic;

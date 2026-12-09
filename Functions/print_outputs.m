@@ -115,6 +115,9 @@ yline(0, '--k');
 xlabel('x');
 ylabel('Net current [n/(cm^2\cdot s)]');
 title('Net Current Distribution');
+for ii = 1:length(region_edges)
+    xline(region_edges(ii), '--k', 'LineWidth', 1);
+end
 
 figure(1)
 subplot(2,2,3)

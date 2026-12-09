@@ -1,8 +1,0 @@
-***************************************************************************
-Analog 1D (Slab) Monte Carlo Simulation for Monoenergetic Neutron Transport
-Author: Hanshu Kotta
-Version: v1
-Problem: Test Problem
-Description: Problem Description
-Date and time: 2026-11-23 17:19:22
-***************************************************************************
